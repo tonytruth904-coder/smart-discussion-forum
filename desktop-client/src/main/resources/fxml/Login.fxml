@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.smartforum.desktop.controllers.LoginController"
+           styleClass="root-bg">
+    <VBox alignment="CENTER" maxWidth="380" styleClass="auth-card" spacing="6">
+        <padding><Insets top="34" right="34" bottom="34" left="34"/></padding>
+
+        <Label text="Smart Discussion Forum" styleClass="brand-title"/>
+        <Label text="Welcome back" styleClass="auth-heading"/>
+        <Label text="Log in to continue to your account" styleClass="auth-subheading"/>
+
+        <VBox spacing="4" styleClass="field-group">
+            <Label text="EMAIL" styleClass="field-label"/>
+            <TextField fx:id="emailField" promptText="you@university.edu"/>
+        </VBox>
+
+        <VBox spacing="4" styleClass="field-group">
+            <Label text="PASSWORD" styleClass="field-label"/>
+            <PasswordField fx:id="passwordField" promptText="Enter your password"/>
+        </VBox>
+
+        <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+
+        <Button fx:id="loginButton" text="Login" maxWidth="Infinity" styleClass="btn-primary" onAction="#handleLogin"/>
+
+        <HBox alignment="CENTER" spacing="4" styleClass="auth-footer">
+            <Hyperlink text="Forgot password?" onAction="#goToForgotPassword"/>
+        </HBox>
+        <HBox alignment="CENTER" spacing="4" styleClass="auth-footer">
+            <Label text="Don't have an account?"/>
+            <Hyperlink text="Register here" onAction="#goToRegister"/>
+        </HBox>
+    </VBox>
+</StackPane>

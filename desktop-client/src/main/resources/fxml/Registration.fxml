@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.ScrollPane?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.smartforum.desktop.controllers.RegistrationController"
+           styleClass="root-bg">
+    <ScrollPane fitToWidth="true" styleClass="auth-scroll">
+        <VBox alignment="CENTER" maxWidth="420" styleClass="auth-card" spacing="6">
+            <padding><Insets top="30" right="34" bottom="30" left="34"/></padding>
+
+            <Label text="Create an account" styleClass="auth-heading"/>
+            <Label text="Join the Smart Discussion Forum" styleClass="auth-subheading"/>
+
+            <VBox spacing="4" styleClass="field-group">
+                <Label text="FULL NAME" styleClass="field-label"/>
+                <TextField fx:id="fullNameField" promptText="Enter your full name"/>
+            </VBox>
+            <VBox spacing="4" styleClass="field-group">
+                <Label text="EMAIL ADDRESS" styleClass="field-label"/>
+                <TextField fx:id="emailField" promptText="Enter your email"/>
+            </VBox>
+            <VBox spacing="4" styleClass="field-group">
+                <Label text="USERNAME" styleClass="field-label"/>
+                <TextField fx:id="usernameField" promptText="Choose a username"/>
+            </VBox>
+            <VBox spacing="4" styleClass="field-group">
+                <Label text="ROLE" styleClass="field-label"/>
+                <ComboBox fx:id="roleCombo" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="4" styleClass="field-group">
+                <Label text="PASSWORD" styleClass="field-label"/>
+                <PasswordField fx:id="passwordField" promptText="Create a password"/>
+            </VBox>
+            <VBox spacing="4" styleClass="field-group">
+                <Label text="CONFIRM PASSWORD" styleClass="field-label"/>
+                <PasswordField fx:id="confirmPasswordField" promptText="Confirm your password"/>
+            </VBox>
+
+            <CheckBox fx:id="agreeRulesCheck" text="I agree to the platform rules and terms" wrapText="true"/>
+
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+
+            <Button fx:id="registerButton" text="Register" maxWidth="Infinity" styleClass="btn-primary" onAction="#handleRegister"/>
+
+            <HBox alignment="CENTER" spacing="4" styleClass="auth-footer">
+                <Label text="Already have an account?"/>
+                <Hyperlink text="Login here" onAction="#goToLogin"/>
+            </HBox>
+        </VBox>
+    </ScrollPane>
+</StackPane>

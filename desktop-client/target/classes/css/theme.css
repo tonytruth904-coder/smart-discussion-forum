@@ -1,0 +1,195 @@
+/*
+ * Shared visual language with the Laravel web client:
+ * deep navy base, violet primary, cyan/amber/coral accents.
+ */
+
+.root-bg {
+    -fx-background-color: #0F1020;
+    -fx-font-family: "Segoe UI", "Inter", sans-serif;
+}
+
+/* ---------- Auth screens ---------- */
+
+.auth-scroll, .auth-scroll .viewport {
+    -fx-background-color: transparent;
+}
+
+.auth-card {
+    -fx-background-color: linear-gradient(to bottom, #171833, #1F2142);
+    -fx-background-radius: 16;
+    -fx-border-color: #2C2E54;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+}
+
+.brand-title {
+    -fx-text-fill: #8B7CFA;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 8 0;
+}
+
+.auth-heading {
+    -fx-text-fill: #F5F5FA;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+}
+
+.auth-subheading {
+    -fx-text-fill: #A9ACC7;
+    -fx-font-size: 12px;
+    -fx-padding: 0 0 12 0;
+}
+
+.field-label {
+    -fx-text-fill: #A9ACC7;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+}
+
+.field-group {
+    -fx-padding: 4 0 0 0;
+}
+
+.text-field, .password-field, .combo-box {
+    -fx-background-color: #262a52;
+    -fx-text-fill: #F5F5FA;
+    -fx-prompt-text-fill: #6E7191;
+    -fx-background-radius: 9;
+    -fx-border-color: #2C2E54;
+    -fx-border-radius: 9;
+    -fx-padding: 8;
+}
+
+.text-field:focused, .password-field:focused, .combo-box:focused {
+    -fx-border-color: #8B7CFA;
+}
+
+.error-label {
+    -fx-text-fill: #FF6B6B;
+    -fx-font-size: 11.5px;
+}
+
+.btn-primary {
+    -fx-background-color: linear-gradient(to right, #8B7CFA, #6f5ff0);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 10 18;
+    -fx-cursor: hand;
+}
+.btn-primary:hover { -fx-opacity: 0.92; }
+
+.btn-ghost {
+    -fx-background-color: #171833;
+    -fx-text-fill: #F5F5FA;
+    -fx-border-color: #2C2E54;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+.btn-ghost:hover { -fx-border-color: #8B7CFA; }
+
+.auth-footer {
+    -fx-padding: 6 0 0 0;
+}
+.auth-footer .label {
+    -fx-text-fill: #A9ACC7;
+    -fx-font-size: 12px;
+}
+.hyperlink {
+    -fx-text-fill: #46E1B8;
+    -fx-font-size: 12px;
+    -fx-border-color: transparent;
+}
+
+/* ---------- Dashboard shell ---------- */
+
+.rail {
+    -fx-background-color: #171833;
+    -fx-border-color: #2C2E54;
+    -fx-border-width: 0 1 0 0;
+    -fx-alignment: top-center;
+}
+.rail-mark {
+    -fx-background-color: linear-gradient(to bottom right, #8B7CFA, #46E1B8);
+    -fx-text-fill: #0F1020;
+    -fx-font-weight: bold;
+    -fx-padding: 8 12;
+    -fx-background-radius: 10;
+}
+.rail-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #A9ACC7;
+    -fx-font-size: 11px;
+    -fx-padding: 10 6;
+    -fx-cursor: hand;
+    -fx-background-radius: 10;
+}
+.rail-btn:hover { -fx-background-color: #1F2142; -fx-text-fill: #F5F5FA; }
+.rail-btn-active { -fx-background-color: #1F2142; -fx-text-fill: #8B7CFA; }
+.rail-btn-danger:hover { -fx-text-fill: #FF6B6B; }
+
+.content-scroll, .content-scroll .viewport {
+    -fx-background-color: transparent;
+}
+
+.page-heading {
+    -fx-text-fill: #F5F5FA;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.panel-heading {
+    -fx-text-fill: #F5F5FA;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.panel-card {
+    -fx-background-color: linear-gradient(to bottom, #171833, #1F2142);
+    -fx-border-color: #2C2E54;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 16;
+}
+
+.stat-card {
+    -fx-background-color: linear-gradient(to bottom, #171833, #1F2142);
+    -fx-border-color: #2C2E54;
+    -fx-border-width: 1 1 1 3;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 14;
+}
+.stat-violet { -fx-border-color: #2C2E54 #2C2E54 #2C2E54 #8B7CFA; }
+.stat-cyan   { -fx-border-color: #2C2E54 #2C2E54 #2C2E54 #46E1B8; }
+.stat-amber  { -fx-border-color: #2C2E54 #2C2E54 #2C2E54 #FFB648; }
+.stat-coral  { -fx-border-color: #2C2E54 #2C2E54 #2C2E54 #FF6B6B; }
+
+.stat-number {
+    -fx-text-fill: #F5F5FA;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+.stat-label {
+    -fx-text-fill: #A9ACC7;
+    -fx-font-size: 11px;
+}
+
+.list-view {
+    -fx-background-color: #262a52;
+    -fx-background-radius: 10;
+    -fx-border-color: #2C2E54;
+    -fx-border-radius: 10;
+}
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #F5F5FA;
+    -fx-font-size: 12px;
+    -fx-padding: 8 10;
+}
+.list-cell:filled:hover {
+    -fx-background-color: #2C2E54;
+}

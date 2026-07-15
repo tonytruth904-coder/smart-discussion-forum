@@ -1,0 +1,53 @@
+# NOTE: Render's managed database offering is PostgreSQL, not MySQL, so this
+# blueprint switches DB_CONNECTION to pgsql. If you'd rather keep MySQL,
+# deploy on Railway instead (see README) - its one-click MySQL plugin matches
+# the app's default config exactly.
+databases:
+  - name: smart-discussion-forum-db
+    databaseName: smart_discussion_forum
+    plan: free
+
+services:
+  - type: web
+    name: smart-discussion-forum
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: "Smart Discussion Forum"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_HOST
+        fromDatabase:
+          name: smart-discussion-forum-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: smart-discussion-forum-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: smart-discussion-forum-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: smart-discussion-forum-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: smart-discussion-forum-db
+          property: password
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.smartforum.desktop.controllers.DashboardController"
+            styleClass="root-bg">
+
+    <!-- Sidebar rail -->
+    <left>
+        <VBox styleClass="rail" spacing="6" prefWidth="88">
+            <padding><Insets top="18" bottom="18"/></padding>
+            <Label text="SD" styleClass="rail-mark"/>
+            <Button text="Home" styleClass="rail-btn,rail-btn-active"/>
+            <Button text="Forum" styleClass="rail-btn" onAction="#goToDiscussions"/>
+            <Button text="Quiz" styleClass="rail-btn" onAction="#goToQuizzes"/>
+            <Button text="Members" styleClass="rail-btn" onAction="#goToMembers"/>
+            <Button text="Sync" styleClass="rail-btn" onAction="#goToSync"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Logout" styleClass="rail-btn,rail-btn-danger" onAction="#handleLogout"/>
+        </VBox>
+    </left>
+
+    <!-- Main content -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="content-scroll">
+            <VBox spacing="18">
+                <padding><Insets top="24" right="30" bottom="40" left="30"/></padding>
+
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label fx:id="welcomeLabel" text="Welcome back 👋" styleClass="page-heading"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <ProgressIndicator fx:id="loadingSpinner" prefWidth="22" prefHeight="22" visible="false"/>
+                    <Button text="Refresh" styleClass="btn-ghost" onAction="#handleRefresh"/>
+                </HBox>
+
+                <!-- Stat cards -->
+                <HBox spacing="16">
+                    <VBox styleClass="stat-card,stat-violet" HBox.hgrow="ALWAYS">
+                        <Label fx:id="groupsCountLabel" text="0" styleClass="stat-number"/>
+                        <Label text="My groups" styleClass="stat-label"/>
+                    </VBox>
+                    <VBox styleClass="stat-card,stat-amber" HBox.hgrow="ALWAYS">
+                        <Label fx:id="quizzesDueLabel" text="0" styleClass="stat-number"/>
+                        <Label text="Quizzes due" styleClass="stat-label"/>
+                    </VBox>
+                    <VBox styleClass="stat-card,stat-cyan" HBox.hgrow="ALWAYS">
+                        <Label fx:id="avgScoreLabel" text="—" styleClass="stat-number"/>
+                        <Label text="Average score" styleClass="stat-label"/>
+                    </VBox>
+                    <VBox styleClass="stat-card,stat-coral" HBox.hgrow="ALWAYS">
+                        <Label fx:id="unreadLabel" text="0" styleClass="stat-number"/>
+                        <Label text="Unread messages" styleClass="stat-label"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Groups + Quizzes -->
+                <HBox spacing="16">
+                    <VBox styleClass="panel-card" HBox.hgrow="ALWAYS" spacing="8">
+                        <Label text="My Groups" styleClass="panel-heading"/>
+                        <ListView fx:id="groupsList" prefHeight="180"/>
+                    </VBox>
+                    <VBox styleClass="panel-card" HBox.hgrow="ALWAYS" spacing="8">
+                        <Label text="Upcoming Quizzes" styleClass="panel-heading"/>
+                        <ListView fx:id="quizzesList" prefHeight="180"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Notifications -->
+                <VBox styleClass="panel-card" spacing="8">
+                    <Label text="Recent Notifications" styleClass="panel-heading"/>
+                    <ListView fx:id="notificationsList" prefHeight="160"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
